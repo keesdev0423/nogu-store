@@ -1,0 +1,1217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>NOGU — Luxury Streetwear</title>
+<meta name="description" content="Gorras, perfumes, zapatos, relojes y bolsos. Drops exclusivos. Barranquilla, Colombia."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,700;1,6..96,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet"/>
+<style>
+/* ═══════════════════════════════════════
+   NOGU — Base & Variables
+═══════════════════════════════════════ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --black:#080808;
+  --white:#f5f5f0;
+  --gray:#1a1a1a;
+  --gray2:#2a2a2a;
+  --gray3:#3a3a3a;
+  --muted:#888;
+  --muted2:#555;
+  --gold:#c9a84c;
+  --gold2:#e8cc7a;
+  --border:rgba(255,255,255,0.08);
+  --border2:rgba(255,255,255,0.15);
+  --font-display:'Bebas Neue',sans-serif;
+  --font-serif:'Bodoni Moda',serif;
+  --font-body:'DM Sans',sans-serif;
+}
+html{scroll-behavior:smooth;cursor:default}
+body{background:var(--black);color:var(--white);font-family:var(--font-body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+
+/* Custom scrollbar */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--black)}
+::-webkit-scrollbar-thumb{background:var(--gray3);border-radius:2px}
+
+/* ═══════════════════════════════════════
+   NAV
+═══════════════════════════════════════ */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 2.5rem;height:64px;
+  background:rgba(8,8,8,0.85);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  transition:all .3s;
+}
+.nav-logo{
+  font-family:var(--font-display);
+  font-size:28px;letter-spacing:.12em;
+  color:var(--white);text-decoration:none;
+  display:flex;align-items:center;gap:8px;
+}
+.nav-logo-dot{
+  width:6px;height:6px;border-radius:50%;
+  background:var(--gold);
+  animation:pulse-gold 2.5s ease-in-out infinite;
+}
+@keyframes pulse-gold{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.4)}}
+
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{
+  font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--muted);text-decoration:none;transition:color .2s;
+}
+.nav-links a:hover{color:var(--white)}
+.nav-right{display:flex;align-items:center;gap:1.25rem}
+.nav-icon{
+  background:none;border:none;color:var(--muted);cursor:pointer;
+  font-size:18px;transition:color .2s;position:relative;
+  display:flex;align-items:center;justify-content:center;
+  width:36px;height:36px;
+}
+.nav-icon:hover{color:var(--white)}
+.cart-count{
+  position:absolute;top:-2px;right:-2px;
+  width:16px;height:16px;border-radius:50%;
+  background:var(--gold);color:var(--black);
+  font-size:9px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-body);
+}
+.nav-hamburger{display:none;background:none;border:none;color:var(--white);cursor:pointer;font-size:22px}
+
+/* ═══════════════════════════════════════
+   HERO
+═══════════════════════════════════════ */
+.hero{
+  min-height:100vh;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  text-align:center;
+  padding:8rem 2rem 4rem;
+  position:relative;overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;z-index:0;
+  background:
+    radial-gradient(ellipse 60% 50% at 50% 100%, rgba(201,168,76,0.06), transparent),
+    radial-gradient(ellipse 80% 60% at 20% 20%, rgba(255,255,255,0.02), transparent),
+    var(--black);
+}
+.hero-grain{
+  position:absolute;inset:0;z-index:0;opacity:.035;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+  background-size:128px 128px;
+}
+.hero-eyebrow{
+  position:relative;z-index:1;
+  font-size:11px;font-weight:500;letter-spacing:.25em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:1.5rem;
+  animation:fadeUp .8s ease both;
+}
+.hero-title{
+  position:relative;z-index:1;
+  font-family:var(--font-display);
+  font-size:clamp(5rem,15vw,14rem);
+  letter-spacing:.06em;line-height:.9;
+  color:var(--white);
+  animation:fadeUp .8s .1s ease both;
+}
+.hero-title-italic{
+  font-family:var(--font-serif);
+  font-style:italic;font-weight:400;
+  font-size:clamp(1.8rem,5vw,5rem);
+  color:var(--muted);letter-spacing:.02em;
+  display:block;margin-top:.5rem;
+  animation:fadeUp .8s .2s ease both;
+}
+.hero-sub{
+  position:relative;z-index:1;
+  font-size:13px;color:var(--muted);
+  letter-spacing:.06em;margin-top:2rem;
+  animation:fadeUp .8s .3s ease both;
+}
+.hero-actions{
+  position:relative;z-index:1;
+  display:flex;gap:1rem;margin-top:2.5rem;flex-wrap:wrap;justify-content:center;
+  animation:fadeUp .8s .4s ease both;
+}
+.hero-scroll{
+  position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);
+  z-index:1;display:flex;flex-direction:column;align-items:center;gap:.5rem;
+  color:var(--muted2);font-size:10px;letter-spacing:.15em;text-transform:uppercase;
+  animation:fadeUp .8s .6s ease both;
+}
+.hero-scroll-line{
+  width:1px;height:40px;background:linear-gradient(to bottom, var(--muted2), transparent);
+  animation:scroll-line 1.5s ease-in-out infinite;
+}
+@keyframes scroll-line{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ═══════════════════════════════════════
+   DROP COUNTDOWN
+═══════════════════════════════════════ */
+.drop-bar{
+  background:var(--white);color:var(--black);
+  padding:1rem 2.5rem;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:1rem;flex-wrap:wrap;
+}
+.drop-label{font-size:11px;font-weight:700;letter-spacing:.15em;text-transform:uppercase}
+.drop-title{font-family:var(--font-display);font-size:22px;letter-spacing:.08em}
+.countdown{display:flex;gap:1.5rem;align-items:center}
+.countdown-unit{text-align:center}
+.countdown-num{
+  font-family:var(--font-display);font-size:32px;letter-spacing:.05em;
+  display:block;line-height:1;
+}
+.countdown-label{font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted2)}
+.countdown-sep{font-family:var(--font-display);font-size:24px;color:var(--muted2);margin-bottom:12px}
+
+/* ═══════════════════════════════════════
+   SECTIONS COMMON
+═══════════════════════════════════════ */
+section{padding:5rem 2.5rem}
+.section-header{margin-bottom:3rem}
+.section-eyebrow{font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:.75rem}
+.section-title{font-family:var(--font-display);font-size:clamp(2.5rem,6vw,5rem);letter-spacing:.06em;line-height:.95;color:var(--white)}
+.section-title em{font-family:var(--font-serif);font-style:italic;font-weight:400;color:var(--muted)}
+.section-sub{font-size:13px;color:var(--muted);margin-top:.75rem;max-width:480px}
+.section-header-row{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem}
+
+/* ═══════════════════════════════════════
+   CATEGORIES
+═══════════════════════════════════════ */
+.categories{background:var(--gray);padding:4rem 2.5rem}
+.categories-grid{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:1px;
+  background:var(--border);
+  border:1px solid var(--border);
+}
+.cat-item{
+  background:var(--black);
+  padding:2.5rem 1.5rem;
+  text-align:center;
+  cursor:pointer;
+  transition:all .25s;
+  text-decoration:none;
+  display:flex;flex-direction:column;align-items:center;gap:.75rem;
+  position:relative;overflow:hidden;
+}
+.cat-item::before{
+  content:'';position:absolute;inset:0;
+  background:var(--white);
+  transform:translateY(100%);
+  transition:transform .3s ease;
+  z-index:0;
+}
+.cat-item:hover::before{transform:translateY(0)}
+.cat-item:hover .cat-icon,.cat-item:hover .cat-name,.cat-item:hover .cat-count{color:var(--black)}
+.cat-icon{font-size:2rem;position:relative;z-index:1;transition:all .25s}
+.cat-name{font-family:var(--font-display);font-size:18px;letter-spacing:.1em;color:var(--white);position:relative;z-index:1;transition:all .25s}
+.cat-count{font-size:10px;color:var(--muted);letter-spacing:.08em;position:relative;z-index:1;transition:all .25s}
+
+/* ═══════════════════════════════════════
+   PRODUCTS GRID
+═══════════════════════════════════════ */
+.products-section{background:var(--black)}
+.products-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+  gap:1px;
+  background:var(--border);
+}
+.product-card{
+  background:var(--black);
+  cursor:pointer;
+  transition:all .25s;
+  position:relative;overflow:hidden;
+}
+.product-card:hover .product-img-wrap img{transform:scale(1.05)}
+.product-card:hover .product-quick{opacity:1;transform:translateY(0)}
+.product-badge{
+  position:absolute;top:1rem;left:1rem;z-index:2;
+  font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  padding:.3rem .7rem;border-radius:2px;
+}
+.badge-new{background:var(--white);color:var(--black)}
+.badge-sold{background:var(--muted2);color:var(--white)}
+.badge-hot{background:var(--gold);color:var(--black)}
+.product-img-wrap{
+  aspect-ratio:1/1;overflow:hidden;
+  background:var(--gray);
+  display:flex;align-items:center;justify-content:center;
+}
+.product-img-wrap img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.product-img-placeholder{
+  width:100%;height:100%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:5rem;opacity:.15;
+  transition:transform .5s ease;
+}
+.product-quick{
+  position:absolute;bottom:0;left:0;right:0;
+  background:var(--white);color:var(--black);
+  padding:.75rem;text-align:center;
+  font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  opacity:0;transform:translateY(100%);
+  transition:all .25s;
+}
+.product-info{padding:1.25rem 1.25rem 1.5rem}
+.product-category{font-size:10px;color:var(--gold);letter-spacing:.12em;text-transform:uppercase;margin-bottom:.4rem}
+.product-name{font-family:var(--font-display);font-size:20px;letter-spacing:.06em;color:var(--white);margin-bottom:.4rem}
+.product-desc{font-size:12px;color:var(--muted);line-height:1.5;margin-bottom:.75rem}
+.product-price-row{display:flex;align-items:center;justify-content:space-between}
+.product-price{font-family:var(--font-display);font-size:22px;letter-spacing:.04em;color:var(--white)}
+.product-price-old{font-size:13px;color:var(--muted2);text-decoration:line-through;margin-left:.5rem}
+.product-wishlist{
+  width:32px;height:32px;border:1px solid var(--border2);border-radius:50%;
+  background:transparent;color:var(--muted);cursor:pointer;
+  display:flex;align-items:center;justify-content:center;font-size:14px;
+  transition:all .2s;
+}
+.product-wishlist:hover{border-color:var(--gold);color:var(--gold)}
+.product-wishlist.active{background:var(--gold);border-color:var(--gold);color:var(--black)}
+
+/* ═══════════════════════════════════════
+   MARQUEE STRIP
+═══════════════════════════════════════ */
+.marquee-strip{
+  background:var(--white);color:var(--black);
+  padding:.85rem 0;overflow:hidden;
+  border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+}
+.marquee-track{
+  display:flex;gap:3rem;width:max-content;
+  animation:marquee 20s linear infinite;
+}
+.marquee-item{
+  font-family:var(--font-display);font-size:14px;letter-spacing:.15em;
+  white-space:nowrap;display:flex;align-items:center;gap:1.5rem;
+}
+.marquee-dot{width:5px;height:5px;border-radius:50%;background:var(--gold);flex-shrink:0}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ═══════════════════════════════════════
+   FEATURED BANNER
+═══════════════════════════════════════ */
+.featured-banner{
+  background:var(--gray);
+  display:grid;grid-template-columns:1fr 1fr;
+  min-height:500px;
+}
+.featured-content{
+  padding:5rem 4rem;
+  display:flex;flex-direction:column;justify-content:center;
+}
+.featured-visual{
+  background:var(--gray2);
+  display:flex;align-items:center;justify-content:center;
+  font-size:10rem;
+  position:relative;overflow:hidden;
+}
+.featured-visual::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at center, rgba(201,168,76,.1), transparent 70%);
+}
+
+/* ═══════════════════════════════════════
+   BRAND STORY
+═══════════════════════════════════════ */
+.brand-story{
+  background:var(--black);
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:5rem;align-items:center;
+}
+.brand-story-text{}
+.brand-story-visual{
+  aspect-ratio:3/4;background:var(--gray);
+  display:flex;align-items:center;justify-content:center;
+  font-size:8rem;
+  border:1px solid var(--border);
+  position:relative;
+}
+.brand-story-visual-tag{
+  position:absolute;bottom:2rem;left:2rem;right:2rem;
+  background:rgba(8,8,8,.85);backdrop-filter:blur(10px);
+  border:1px solid var(--border2);
+  padding:1rem;
+  font-size:11px;color:var(--muted);letter-spacing:.06em;
+}
+.brand-story-visual-tag strong{display:block;font-family:var(--font-display);font-size:18px;color:var(--white);letter-spacing:.1em;margin-bottom:.25rem}
+.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-top:3rem;padding-top:3rem;border-top:1px solid var(--border)}
+.stat-num{font-family:var(--font-display);font-size:3rem;letter-spacing:.04em;color:var(--white)}
+.stat-label{font-size:11px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-top:.25rem}
+
+/* ═══════════════════════════════════════
+   NEWSLETTER
+═══════════════════════════════════════ */
+.newsletter{
+  background:var(--white);color:var(--black);
+  padding:5rem 2.5rem;text-align:center;
+}
+.newsletter-title{font-family:var(--font-display);font-size:clamp(3rem,8vw,7rem);letter-spacing:.06em;line-height:.95;color:var(--black)}
+.newsletter-title em{font-family:var(--font-serif);font-style:italic;font-weight:400;color:var(--muted2)}
+.newsletter-sub{font-size:13px;color:var(--muted2);margin:1.5rem auto 2.5rem;max-width:400px}
+.newsletter-form{display:flex;gap:0;max-width:480px;margin:0 auto;border:1px solid var(--black)}
+.newsletter-input{
+  flex:1;padding:.9rem 1.25rem;border:none;background:transparent;
+  font-family:var(--font-body);font-size:13px;color:var(--black);outline:none;
+}
+.newsletter-input::placeholder{color:#aaa}
+.newsletter-btn{
+  background:var(--black);color:var(--white);border:none;
+  padding:.9rem 1.5rem;cursor:pointer;
+  font-family:var(--font-body);font-size:11px;font-weight:700;
+  letter-spacing:.12em;text-transform:uppercase;
+  white-space:nowrap;transition:background .2s;
+}
+.newsletter-btn:hover{background:var(--gray3)}
+
+/* ═══════════════════════════════════════
+   INSTAGRAM STRIP
+═══════════════════════════════════════ */
+.instagram-strip{background:var(--gray);padding:4rem 2.5rem}
+.instagram-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:2px;margin-top:2rem}
+.ig-item{
+  aspect-ratio:1/1;background:var(--gray2);
+  display:flex;align-items:center;justify-content:center;
+  font-size:2.5rem;overflow:hidden;cursor:pointer;
+  transition:opacity .2s;position:relative;
+}
+.ig-item:hover{opacity:.8}
+.ig-overlay{
+  position:absolute;inset:0;
+  background:rgba(0,0,0,.6);
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;transition:opacity .2s;
+  font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;
+}
+.ig-item:hover .ig-overlay{opacity:1}
+
+/* ═══════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════ */
+footer{
+  background:var(--black);
+  padding:4rem 2.5rem 2rem;
+  border-top:1px solid var(--border);
+}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:3rem}
+.footer-brand-name{font-family:var(--font-display);font-size:3rem;letter-spacing:.1em;color:var(--white)}
+.footer-brand-tagline{font-size:12px;color:var(--muted);margin-top:.5rem;line-height:1.6;max-width:260px}
+.footer-socials{display:flex;gap:.75rem;margin-top:1.5rem}
+.social-btn{
+  width:36px;height:36px;border:1px solid var(--border2);border-radius:50%;
+  background:transparent;color:var(--muted);cursor:pointer;
+  display:flex;align-items:center;justify-content:center;font-size:15px;
+  transition:all .2s;text-decoration:none;
+}
+.social-btn:hover{border-color:var(--white);color:var(--white)}
+.footer-col-title{font-size:10px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--white);margin-bottom:1.25rem}
+.footer-links{list-style:none;display:flex;flex-direction:column;gap:.6rem}
+.footer-links a{font-size:13px;color:var(--muted);text-decoration:none;transition:color .2s}
+.footer-links a:hover{color:var(--white)}
+.footer-bottom{display:flex;align-items:center;justify-content:space-between;padding-top:2rem;border-top:1px solid var(--border);flex-wrap:wrap;gap:1rem}
+.footer-copy{font-size:12px;color:var(--muted2)}
+.footer-legal{display:flex;gap:1.5rem}
+.footer-legal a{font-size:12px;color:var(--muted2);text-decoration:none;transition:color .2s}
+.footer-legal a:hover{color:var(--white)}
+
+/* ═══════════════════════════════════════
+   BUTTONS
+═══════════════════════════════════════ */
+.btn{
+  font-family:var(--font-body);font-size:11px;font-weight:700;
+  letter-spacing:.14em;text-transform:uppercase;
+  padding:.85rem 2.2rem;cursor:pointer;border:none;
+  transition:all .2s;display:inline-flex;align-items:center;gap:.6rem;
+  text-decoration:none;
+}
+.btn-white{background:var(--white);color:var(--black)}
+.btn-white:hover{background:var(--gold);color:var(--black)}
+.btn-outline-white{background:transparent;color:var(--white);border:1px solid var(--border2)}
+.btn-outline-white:hover{border-color:var(--white)}
+.btn-black{background:var(--black);color:var(--white);border:1px solid var(--border2)}
+.btn-black:hover{background:var(--gray2)}
+.btn-gold{background:var(--gold);color:var(--black)}
+.btn-gold:hover{background:var(--gold2)}
+.btn-lg{padding:1.1rem 3rem;font-size:12px}
+
+/* view-all link */
+.view-all{
+  font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--muted);text-decoration:none;
+  display:flex;align-items:center;gap:.5rem;transition:color .2s;
+}
+.view-all:hover{color:var(--white)}
+.view-all svg{transition:transform .2s}
+.view-all:hover svg{transform:translateX(4px)}
+
+/* ═══════════════════════════════════════
+   CART DRAWER
+═══════════════════════════════════════ */
+.cart-overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:200;
+  opacity:0;pointer-events:none;transition:opacity .3s;
+}
+.cart-overlay.open{opacity:1;pointer-events:all}
+.cart-drawer{
+  position:fixed;right:0;top:0;bottom:0;width:420px;max-width:100%;
+  background:var(--black);border-left:1px solid var(--border2);
+  z-index:201;
+  transform:translateX(100%);transition:transform .35s cubic-bezier(.4,0,.2,1);
+  display:flex;flex-direction:column;
+}
+.cart-drawer.open{transform:translateX(0)}
+.cart-header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.5rem 1.75rem;border-bottom:1px solid var(--border);
+}
+.cart-title{font-family:var(--font-display);font-size:22px;letter-spacing:.08em}
+.cart-close{background:none;border:none;color:var(--muted);cursor:pointer;font-size:22px;line-height:1;transition:color .2s}
+.cart-close:hover{color:var(--white)}
+.cart-body{flex:1;overflow-y:auto;padding:1.5rem 1.75rem}
+.cart-empty{text-align:center;padding:4rem 1rem;color:var(--muted)}
+.cart-empty-icon{font-size:3rem;margin-bottom:1rem;opacity:.4}
+.cart-item{display:flex;gap:1rem;padding:1rem 0;border-bottom:1px solid var(--border)}
+.cart-item-img{
+  width:80px;height:80px;background:var(--gray);
+  display:flex;align-items:center;justify-content:center;font-size:2rem;flex-shrink:0;
+}
+.cart-item-info{flex:1}
+.cart-item-name{font-size:14px;font-weight:500;margin-bottom:.25rem}
+.cart-item-price{font-family:var(--font-display);font-size:18px;letter-spacing:.04em;color:var(--white)}
+.cart-item-qty{display:flex;align-items:center;gap:.75rem;margin-top:.5rem}
+.qty-btn{
+  width:26px;height:26px;border:1px solid var(--border2);background:none;
+  color:var(--white);cursor:pointer;font-size:16px;
+  display:flex;align-items:center;justify-content:center;transition:all .15s;
+}
+.qty-btn:hover{border-color:var(--white)}
+.qty-num{font-family:var(--font-display);font-size:16px;min-width:20px;text-align:center}
+.cart-item-remove{background:none;border:none;color:var(--muted);cursor:pointer;font-size:12px;margin-left:auto;transition:color .2s;align-self:flex-start}
+.cart-item-remove:hover{color:var(--white)}
+.cart-footer{padding:1.5rem 1.75rem;border-top:1px solid var(--border)}
+.cart-subtotal{display:flex;justify-content:space-between;margin-bottom:1rem}
+.cart-subtotal-label{font-size:12px;color:var(--muted);letter-spacing:.06em}
+.cart-subtotal-val{font-family:var(--font-display);font-size:24px;letter-spacing:.04em}
+.cart-checkout-btn{
+  width:100%;padding:1rem;background:var(--white);color:var(--black);
+  border:none;cursor:pointer;font-family:var(--font-body);font-size:12px;
+  font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  transition:background .2s;
+}
+.cart-checkout-btn:hover{background:var(--gold)}
+
+/* ═══════════════════════════════════════
+   PRODUCT MODAL
+═══════════════════════════════════════ */
+.modal-overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:300;
+  display:flex;align-items:center;justify-content:center;padding:1.5rem;
+  opacity:0;pointer-events:none;transition:opacity .3s;
+}
+.modal-overlay.open{opacity:1;pointer-events:all}
+.modal{
+  background:var(--black);border:1px solid var(--border2);
+  max-width:900px;width:100%;max-height:90vh;overflow-y:auto;
+  display:grid;grid-template-columns:1fr 1fr;
+  transform:scale(.95);transition:transform .3s;
+}
+.modal-overlay.open .modal{transform:scale(1)}
+.modal-img{
+  background:var(--gray);aspect-ratio:1/1;
+  display:flex;align-items:center;justify-content:center;font-size:8rem;
+}
+.modal-content{padding:2.5rem;display:flex;flex-direction:column}
+.modal-close{
+  background:none;border:none;color:var(--muted);cursor:pointer;font-size:22px;
+  align-self:flex-end;transition:color .2s;line-height:1;margin-bottom:1rem;
+}
+.modal-close:hover{color:var(--white)}
+.modal-cat{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);margin-bottom:.5rem}
+.modal-name{font-family:var(--font-display);font-size:2rem;letter-spacing:.06em;margin-bottom:.5rem}
+.modal-price{font-family:var(--font-display);font-size:2.5rem;letter-spacing:.04em;margin-bottom:1.5rem}
+.modal-desc{font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:2rem}
+.modal-sizes{margin-bottom:1.5rem}
+.modal-sizes-label{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:.75rem}
+.size-grid{display:flex;gap:.5rem;flex-wrap:wrap}
+.size-btn{
+  padding:.4rem .9rem;border:1px solid var(--border2);background:none;
+  color:var(--muted);font-size:12px;cursor:pointer;transition:all .15s;
+}
+.size-btn:hover,.size-btn.active{border-color:var(--white);color:var(--white);background:rgba(255,255,255,.05)}
+.modal-add-btn{
+  width:100%;padding:1rem;background:var(--white);color:var(--black);
+  border:none;cursor:pointer;font-family:var(--font-body);font-size:12px;
+  font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  transition:background .2s;margin-top:auto;
+}
+.modal-add-btn:hover{background:var(--gold)}
+.modal-details{margin-top:1.5rem;padding-top:1.5rem;border-top:1px solid var(--border)}
+.modal-detail-item{display:flex;gap:1rem;font-size:12px;margin-bottom:.5rem}
+.modal-detail-item span:first-child{color:var(--muted);width:80px;flex-shrink:0}
+
+/* ═══════════════════════════════════════
+   MOBILE NAV MENU
+═══════════════════════════════════════ */
+.mobile-menu{
+  position:fixed;inset:0;z-index:150;
+  background:var(--black);
+  transform:translateX(-100%);transition:transform .35s cubic-bezier(.4,0,.2,1);
+  padding:5rem 2rem 2rem;
+  display:flex;flex-direction:column;gap:2rem;
+}
+.mobile-menu.open{transform:translateX(0)}
+.mobile-menu-close{
+  position:absolute;top:1.5rem;right:1.5rem;
+  background:none;border:none;color:var(--white);font-size:26px;cursor:pointer;
+}
+.mobile-nav-link{
+  font-family:var(--font-display);font-size:3rem;letter-spacing:.06em;
+  color:var(--white);text-decoration:none;display:block;
+  border-bottom:1px solid var(--border);padding-bottom:1rem;
+  transition:color .2s;
+}
+.mobile-nav-link:hover{color:var(--gold)}
+
+/* ═══════════════════════════════════════
+   UTILS & ANIMATIONS
+═══════════════════════════════════════ */
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.fade-in{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease}
+.fade-in.visible{opacity:1;transform:translateY(0)}
+
+/* Toast */
+.toast{
+  position:fixed;bottom:2rem;left:50%;transform:translateX(-50%);
+  background:var(--white);color:var(--black);
+  padding:.75rem 1.5rem;font-size:12px;font-weight:700;letter-spacing:.08em;
+  z-index:500;opacity:0;pointer-events:none;transition:all .3s;
+  white-space:nowrap;
+}
+.toast.show{opacity:1}
+
+/* ═══════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════ */
+@media(max-width:1024px){
+  .footer-top{grid-template-columns:1fr 1fr}
+  .brand-story{grid-template-columns:1fr}
+  .featured-banner{grid-template-columns:1fr}
+  .featured-visual{min-height:300px}
+}
+@media(max-width:768px){
+  .nav-links{display:none}
+  .nav-hamburger{display:block}
+  .categories-grid{grid-template-columns:repeat(3,1fr)}
+  .instagram-grid{grid-template-columns:repeat(3,1fr)}
+  .footer-top{grid-template-columns:1fr}
+  .modal{grid-template-columns:1fr}
+  .modal-img{aspect-ratio:auto;min-height:250px}
+  .drop-bar{flex-direction:column;text-align:center}
+  .countdown{justify-content:center}
+  .section-header-row{flex-direction:column;align-items:flex-start}
+  .stat-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:480px){
+  nav{padding:0 1.25rem}
+  section{padding:3.5rem 1.25rem}
+  .categories-grid{grid-template-columns:repeat(2,1fr)}
+  .instagram-grid{grid-template-columns:repeat(2,1fr)}
+  .hero-title{font-size:5.5rem}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════ NAV ═══════ -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">
+    NOGU
+    <div class="nav-logo-dot"></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#products">Productos</a></li>
+    <li><a href="#gorras">Gorras</a></li>
+    <li><a href="#zapatos">Zapatos</a></li>
+    <li><a href="#accesorios">Accesorios</a></li>
+    <li><a href="#nosotros">Nosotros</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="nav-icon" onclick="toggleSearch()">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    </button>
+    <button class="nav-icon" onclick="toggleCart()">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      <span class="cart-count" id="cart-count">0</span>
+    </button>
+    <button class="nav-hamburger" onclick="toggleMenu()">☰</button>
+  </div>
+</nav>
+
+<!-- ═══════ MOBILE MENU ═══════ -->
+<div class="mobile-menu" id="mobile-menu">
+  <button class="mobile-menu-close" onclick="toggleMenu()">✕</button>
+  <a class="mobile-nav-link" href="#products" onclick="toggleMenu()">Productos</a>
+  <a class="mobile-nav-link" href="#gorras" onclick="toggleMenu()">Gorras</a>
+  <a class="mobile-nav-link" href="#zapatos" onclick="toggleMenu()">Zapatos</a>
+  <a class="mobile-nav-link" href="#accesorios" onclick="toggleMenu()">Accesorios</a>
+  <a class="mobile-nav-link" href="#nosotros" onclick="toggleMenu()">Nosotros</a>
+  <a class="mobile-nav-link" href="#contacto" onclick="toggleMenu()">Contacto</a>
+</div>
+
+<!-- ═══════ HERO ═══════ -->
+<section class="hero" id="inicio">
+  <div class="hero-bg"></div>
+  <div class="hero-grain"></div>
+  <div class="hero-eyebrow">Barranquilla · Colombia · EST. 2025</div>
+  <h1 class="hero-title">
+    NOGU
+    <span class="hero-title-italic">luxury drops</span>
+  </h1>
+  <p class="hero-sub">Gorras · Perfumes · Zapatos · Relojes · Bolsos</p>
+  <div class="hero-actions">
+    <a href="#products" class="btn btn-white btn-lg">
+      Shop Now
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+    <a href="#nosotros" class="btn btn-outline-white btn-lg">Nuestra historia</a>
+  </div>
+  <div class="hero-scroll">
+    <div class="hero-scroll-line"></div>
+    Scroll
+  </div>
+</section>
+
+<!-- ═══════ DROP COUNTDOWN ═══════ -->
+<div class="drop-bar">
+  <div>
+    <div class="drop-label">🔥 Próximo Drop</div>
+    <div class="drop-title">NOGU × Verano '25 Collection</div>
+  </div>
+  <div class="countdown">
+    <div class="countdown-unit"><span class="countdown-num" id="cd-days">00</span><span class="countdown-label">Días</span></div>
+    <div class="countdown-sep">:</div>
+    <div class="countdown-unit"><span class="countdown-num" id="cd-hours">00</span><span class="countdown-label">Horas</span></div>
+    <div class="countdown-sep">:</div>
+    <div class="countdown-unit"><span class="countdown-num" id="cd-mins">00</span><span class="countdown-label">Mins</span></div>
+    <div class="countdown-sep">:</div>
+    <div class="countdown-unit"><span class="countdown-num" id="cd-secs">00</span><span class="countdown-label">Segs</span></div>
+  </div>
+  <button class="btn btn-black">Notificarme</button>
+</div>
+
+<!-- ═══════ MARQUEE ═══════ -->
+<div class="marquee-strip">
+  <div class="marquee-track" id="marquee-track">
+    <div class="marquee-item"><div class="marquee-dot"></div>GORRAS EXCLUSIVAS</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>PERFUMES DE LUJO</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>ZAPATOS PREMIUM</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>RELOJES ÚNICOS</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>BOLSOS ORIGINALES</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>DROPS LIMITADOS</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>BARRANQUILLA COLOMBIA</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>GORRAS EXCLUSIVAS</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>PERFUMES DE LUJO</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>ZAPATOS PREMIUM</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>RELOJES ÚNICOS</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>BOLSOS ORIGINALES</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>DROPS LIMITADOS</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>BARRANQUILLA COLOMBIA</div>
+  </div>
+</div>
+
+<!-- ═══════ CATEGORIES ═══════ -->
+<div class="categories">
+  <div class="categories-grid">
+    <a class="cat-item" href="#gorras">
+      <div class="cat-icon">🧢</div>
+      <div class="cat-name">GORRAS</div>
+      <div class="cat-count">12 productos</div>
+    </a>
+    <a class="cat-item" href="#perfumes">
+      <div class="cat-icon">🌸</div>
+      <div class="cat-name">PERFUMES</div>
+      <div class="cat-count">8 productos</div>
+    </a>
+    <a class="cat-item" href="#zapatos">
+      <div class="cat-icon">👟</div>
+      <div class="cat-name">ZAPATOS</div>
+      <div class="cat-count">15 productos</div>
+    </a>
+    <a class="cat-item" href="#relojes">
+      <div class="cat-icon">⌚</div>
+      <div class="cat-name">RELOJES</div>
+      <div class="cat-count">6 productos</div>
+    </a>
+    <a class="cat-item" href="#bolsos">
+      <div class="cat-icon">👜</div>
+      <div class="cat-name">BOLSOS</div>
+      <div class="cat-count">9 productos</div>
+    </a>
+  </div>
+</div>
+
+<!-- ═══════ FEATURED BANNER ═══════ -->
+<div class="featured-banner fade-in">
+  <div class="featured-content">
+    <div class="section-eyebrow">Featured Drop</div>
+    <h2 class="section-title">NOGU<br><em>Signature Cap</em></h2>
+    <p style="font-size:13px;color:var(--muted);line-height:1.7;margin:1.5rem 0">
+      Diseño exclusivo. Edición limitada. La gorra que define la temporada — bordado premium, ajuste perfecto.
+    </p>
+    <div style="display:flex;align-items:center;gap:1.5rem;margin-bottom:2rem">
+      <span style="font-family:var(--font-display);font-size:3rem;letter-spacing:.04em">$180.000</span>
+      <span style="font-size:13px;color:var(--muted);text-decoration:line-through">$220.000</span>
+    </div>
+    <button class="btn btn-white" onclick="openModal(products[0])">Ver producto →</button>
+  </div>
+  <div class="featured-visual">🧢</div>
+</div>
+
+<!-- ═══════ PRODUCTS ═══════ -->
+<section class="products-section fade-in" id="products">
+  <div class="section-header-row section-header">
+    <div>
+      <div class="section-eyebrow">Colección</div>
+      <h2 class="section-title">NUEVOS<br><em>arrivals</em></h2>
+    </div>
+    <a href="#" class="view-all">
+      Ver todo
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+  </div>
+  <div class="products-grid" id="products-grid"></div>
+</section>
+
+<!-- ═══════ BRAND STORY ═══════ -->
+<section class="brand-story fade-in" id="nosotros">
+  <div class="brand-story-text">
+    <div class="section-eyebrow">Nuestra historia</div>
+    <h2 class="section-title">NACIÓ EN<br><em>Barranquilla</em></h2>
+    <p style="font-size:14px;color:var(--muted);line-height:1.8;margin:1.75rem 0">
+      NOGU nació del deseo de traer moda de lujo accesible a Colombia. Gorras premium, perfumes únicos, zapatos que hablan por ti, relojes que muestran quién eres — todo bajo una sola marca con identidad propia.
+    </p>
+    <p style="font-size:14px;color:var(--muted);line-height:1.8;margin-bottom:2rem">
+      No somos solo una tienda. Somos un movimiento. Cada producto es una declaración. Cada drop es un evento.
+    </p>
+    <a href="#products" class="btn btn-white">Shop the collection</a>
+    <div class="stat-grid">
+      <div><div class="stat-num">500+</div><div class="stat-label">Clientes felices</div></div>
+      <div><div class="stat-num">50+</div><div class="stat-label">Productos únicos</div></div>
+      <div><div class="stat-num">100%</div><div class="stat-label">Originales</div></div>
+    </div>
+  </div>
+  <div class="brand-story-visual">
+    🏙️
+    <div class="brand-story-visual-tag">
+      <strong>NOGU × 2025</strong>
+      Barranquilla, Colombia
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ INSTAGRAM ═══════ -->
+<div class="instagram-strip fade-in">
+  <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem">
+    <div>
+      <div class="section-eyebrow">Instagram</div>
+      <h3 style="font-family:var(--font-display);font-size:2rem;letter-spacing:.08em">@NOGU.CO</h3>
+    </div>
+    <a href="https://instagram.com" target="_blank" class="btn btn-outline-white">Seguirnos</a>
+  </div>
+  <div class="instagram-grid" id="ig-grid"></div>
+</div>
+
+<!-- ═══════ NEWSLETTER ═══════ -->
+<div class="newsletter fade-in" id="contacto">
+  <div class="section-eyebrow" style="color:var(--muted2)">Únete a la familia</div>
+  <h2 class="newsletter-title">SÉ EL PRIMERO<br><em>en saber</em></h2>
+  <p class="newsletter-sub">Drops exclusivos, descuentos para suscriptores y novedades antes que nadie.</p>
+  <form class="newsletter-form" onsubmit="handleNewsletter(event)">
+    <input type="email" class="newsletter-input" placeholder="tu@email.com" required/>
+    <button type="submit" class="newsletter-btn">Suscribirme</button>
+  </form>
+</div>
+
+<!-- ═══════ FOOTER ═══════ -->
+<footer id="footer">
+  <div class="footer-top">
+    <div>
+      <div class="footer-brand-name">NOGU</div>
+      <p class="footer-brand-tagline">Luxury streetwear. Drops exclusivos. Barranquilla, Colombia. Tu estilo, tu marca.</p>
+      <div class="footer-socials">
+        <a href="https://instagram.com/nogu.co" target="_blank" class="social-btn" title="Instagram">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        </a>
+        <a href="https://tiktok.com/@nogu.co" target="_blank" class="social-btn" title="TikTok">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.28 8.28 0 0 0 4.84 1.54V6.78a4.85 4.85 0 0 1-1.07-.09z"/></svg>
+        </a>
+        <a href="https://wa.me/573000000000" target="_blank" class="social-btn" title="WhatsApp">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        </a>
+        <a href="https://twitter.com/nogu_co" target="_blank" class="social-btn" title="X / Twitter">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        </a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Productos</div>
+      <ul class="footer-links">
+        <li><a href="#gorras">Gorras</a></li>
+        <li><a href="#perfumes">Perfumes</a></li>
+        <li><a href="#zapatos">Zapatos</a></li>
+        <li><a href="#relojes">Relojes</a></li>
+        <li><a href="#bolsos">Bolsos</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Información</div>
+      <ul class="footer-links">
+        <li><a href="#nosotros">Nosotros</a></li>
+        <li><a href="#">Política de envíos</a></li>
+        <li><a href="#">Cambios y devoluciones</a></li>
+        <li><a href="#">Autenticidad</a></li>
+        <li><a href="#">Preguntas frecuentes</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Contacto</div>
+      <ul class="footer-links">
+        <li><a href="https://wa.me/573000000000" target="_blank">WhatsApp</a></li>
+        <li><a href="mailto:hola@nogu.co">hola@nogu.co</a></li>
+        <li><a href="https://instagram.com/nogu.co" target="_blank">@nogu.co</a></li>
+        <li><a href="#">Barranquilla, Colombia</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2025 NOGU. Todos los derechos reservados.</div>
+    <div class="footer-legal">
+      <a href="#">Términos</a>
+      <a href="#">Privacidad</a>
+      <a href="#">Autenticidad</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══════ CART DRAWER ═══════ -->
+<div class="cart-overlay" id="cart-overlay" onclick="toggleCart()"></div>
+<div class="cart-drawer" id="cart-drawer">
+  <div class="cart-header">
+    <div class="cart-title">Tu Carrito</div>
+    <button class="cart-close" onclick="toggleCart()">✕</button>
+  </div>
+  <div class="cart-body" id="cart-body"></div>
+  <div class="cart-footer">
+    <div class="cart-subtotal">
+      <span class="cart-subtotal-label">Total</span>
+      <span class="cart-subtotal-val" id="cart-total">$0</span>
+    </div>
+    <button class="cart-checkout-btn" onclick="checkout()">
+      Ir al pago — WhatsApp →
+    </button>
+  </div>
+</div>
+
+<!-- ═══════ PRODUCT MODAL ═══════ -->
+<div class="modal-overlay" id="modal-overlay" onclick="closeModal(event)">
+  <div class="modal" id="modal-content">
+    <div class="modal-img" id="modal-img">📦</div>
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModalDirect()">✕</button>
+      <div class="modal-cat" id="modal-cat"></div>
+      <div class="modal-name" id="modal-name"></div>
+      <div class="modal-price" id="modal-price"></div>
+      <div class="modal-desc" id="modal-desc"></div>
+      <div class="modal-sizes" id="modal-sizes-wrap">
+        <div class="modal-sizes-label">Talla</div>
+        <div class="size-grid" id="modal-sizes"></div>
+      </div>
+      <div class="modal-details" id="modal-details"></div>
+      <button class="modal-add-btn" onclick="addCurrentToCart()">
+        Agregar al carrito
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ TOAST ═══════ -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ══════════════════════════════════════
+//  PRODUCTS DATA
+// ══════════════════════════════════════
+const products = [
+  {id:1,name:'NOGU Signature Cap',category:'gorras',price:180000,oldPrice:220000,emoji:'🧢',badge:'hot',desc:'Gorra premium con bordado NOGU. Ajuste snapback. Tela de alta calidad. Edición limitada.',sizes:['S/M','L/XL'],details:{Material:'100% algodón premium',Ajuste:'Snapback universal',Origen:'Colombia'}},
+  {id:2,name:'NOGU Noir Perfume',category:'perfumes',price:320000,emoji:'🌸',badge:'new',desc:'Fragancia exclusiva NOGU. Notas de madera, ámbar y cuero. Duración 8+ horas. 100ml.',sizes:['50ml','100ml'],details:{Concentración:'Eau de Parfum',Duración:'8-12 horas',Notas:'Madera, ámbar, cuero'}},
+  {id:3,name:'Air Force 1 Premium',category:'zapatos',price:450000,oldPrice:550000,emoji:'👟',badge:'hot',desc:'Zapatillas de cuero premium. Suela Air original. Comodidad y estilo en cada paso.',sizes:['38','39','40','41','42','43','44'],details:{Material:'Cuero genuino',Suela:'Goma antideslizante',Origen:'Importado'}},
+  {id:4,name:'NOGU Classic Watch',category:'relojes',price:580000,emoji:'⌚',badge:'new',desc:'Reloj analógico con caja de acero inoxidable. Resistente al agua. Movimiento japonés.',sizes:['Único'],details:{Caja:'Acero inoxidable 316L',Movimiento:'Japonés Miyota',Resistencia:'50m agua'}},
+  {id:5,name:'NOGU Luxury Bag',category:'bolsos',price:420000,emoji:'👜',badge:'new',desc:'Bolso de cuero sintético premium. Múltiples compartimentos. Cierre YKK.',sizes:['Único'],details:{Material:'Cuero sintético premium',Dimensiones:'35 x 25 x 12 cm',Cierre:'YKK metálico'}},
+  {id:6,name:'NOGU Dad Hat',category:'gorras',price:140000,emoji:'🧢',desc:'Dad hat clásica con logo bordado. Ajuste velcro. Disponible en negro y blanco.',sizes:['Único ajustable'],details:{Material:'Algodón no estructurado',Ajuste:'Velcro posterior',Logo:'Bordado premium'}},
+  {id:7,name:'Dior Sauvage EDP',category:'perfumes',price:480000,emoji:'✨',badge:'hot',desc:'Perfume Dior Sauvage Eau de Parfum 100ml. Original con certificado. Fragancia icónica masculina.',sizes:['60ml','100ml','200ml'],details:{Marca:'Dior',Tipo:'Eau de Parfum',Volumen:'100ml estándar'}},
+  {id:8,name:'Jordan 1 Mid',category:'zapatos',price:680000,emoji:'👟',desc:'Air Jordan 1 Mid original. Cuero de alta calidad. Iconografía clásica Jumpman.',sizes:['38','39','40','41','42','43','44','45'],details:{Material:'Cuero y textil','Air Unit':'Visible en talón',Cierre:'Cordones'}},
+];
+
+const igEmojis = ['🧢','👟','⌚','👜','🌸','✨','🧢','👟','⌚','👜','🌸','✨'];
+
+// ══════════════════════════════════════
+//  CART STATE
+// ══════════════════════════════════════
+let cart = [];
+let currentProduct = null;
+let selectedSize = null;
+
+// ══════════════════════════════════════
+//  RENDER PRODUCTS
+// ══════════════════════════════════════
+function renderProducts(){
+  const grid = document.getElementById('products-grid');
+  grid.innerHTML = products.map(p => `
+    <div class="product-card" onclick="openModal(products.find(x=>x.id===${p.id}))">
+      ${p.badge ? `<div class="product-badge badge-${p.badge}">${p.badge==='new'?'NUEVO':p.badge==='hot'?'🔥 HOT':'AGOTADO'}</div>` : ''}
+      <div class="product-img-wrap">
+        <div class="product-img-placeholder">${p.emoji}</div>
+      </div>
+      <div class="product-quick">Agregar al carrito →</div>
+      <div class="product-info">
+        <div class="product-category">${p.category.toUpperCase()}</div>
+        <div class="product-name">${p.name}</div>
+        <div class="product-desc">${p.desc.substring(0,80)}...</div>
+        <div class="product-price-row">
+          <div>
+            <span class="product-price">${fmtPrice(p.price)}</span>
+            ${p.oldPrice ? `<span class="product-price-old">${fmtPrice(p.oldPrice)}</span>` : ''}
+          </div>
+          <button class="product-wishlist" onclick="toggleWish(event,${p.id})" id="wish-${p.id}">♡</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderIG(){
+  const grid = document.getElementById('ig-grid');
+  grid.innerHTML = igEmojis.map(e=>`
+    <div class="ig-item">
+      ${e}
+      <div class="ig-overlay">Ver en IG</div>
+    </div>
+  `).join('');
+}
+
+// ══════════════════════════════════════
+//  PRICE FORMAT
+// ══════════════════════════════════════
+function fmtPrice(n){
+  return '$'+n.toLocaleString('es-CO');
+}
+
+// ══════════════════════════════════════
+//  MODAL
+// ══════════════════════════════════════
+function openModal(p){
+  if(!p)return;
+  currentProduct = p;
+  selectedSize = p.sizes[0];
+  document.getElementById('modal-img').textContent = p.emoji;
+  document.getElementById('modal-cat').textContent = p.category.toUpperCase();
+  document.getElementById('modal-name').textContent = p.name;
+  document.getElementById('modal-price').innerHTML = fmtPrice(p.price) + (p.oldPrice?` <span style="font-size:1rem;color:var(--muted);text-decoration:line-through;font-family:var(--font-body)">${fmtPrice(p.oldPrice)}</span>`:'');
+  document.getElementById('modal-desc').textContent = p.desc;
+  document.getElementById('modal-sizes').innerHTML = p.sizes.map((s,i)=>`
+    <button class="size-btn ${i===0?'active':''}" onclick="selectSize('${s}',this)">${s}</button>
+  `).join('');
+  const det = Object.entries(p.details).map(([k,v])=>`<div class="modal-detail-item"><span>${k}</span><span>${v}</span></div>`).join('');
+  document.getElementById('modal-details').innerHTML = det;
+  document.getElementById('modal-overlay').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+
+function selectSize(s,btn){
+  selectedSize = s;
+  document.querySelectorAll('.size-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+function closeModal(e){
+  if(e.target === document.getElementById('modal-overlay')) closeModalDirect();
+}
+function closeModalDirect(){
+  document.getElementById('modal-overlay').classList.remove('open');
+  document.body.style.overflow='';
+}
+
+function addCurrentToCart(){
+  if(!currentProduct)return;
+  addToCart(currentProduct);
+  closeModalDirect();
+}
+
+// ══════════════════════════════════════
+//  CART
+// ══════════════════════════════════════
+function addToCart(p){
+  const existing = cart.find(i=>i.id===p.id);
+  if(existing){ existing.qty++; }
+  else { cart.push({...p, qty:1, size:selectedSize||p.sizes[0]}); }
+  renderCart();
+  showToast(`${p.name} agregado al carrito`);
+  document.getElementById('cart-overlay').classList.add('open');
+  document.getElementById('cart-drawer').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+
+function renderCart(){
+  const total = cart.reduce((s,i)=>s+i.price*i.qty,0);
+  document.getElementById('cart-count').textContent = cart.reduce((s,i)=>s+i.qty,0);
+  document.getElementById('cart-total').textContent = fmtPrice(total);
+
+  const body = document.getElementById('cart-body');
+  if(!cart.length){
+    body.innerHTML=`<div class="cart-empty"><div class="cart-empty-icon">🛒</div><div>Tu carrito está vacío</div></div>`;
+    return;
+  }
+  body.innerHTML = cart.map((item,i)=>`
+    <div class="cart-item">
+      <div class="cart-item-img">${item.emoji}</div>
+      <div class="cart-item-info">
+        <div class="cart-item-name">${item.name}</div>
+        <div style="font-size:11px;color:var(--muted);margin-bottom:.4rem">Talla: ${item.size}</div>
+        <div class="cart-item-price">${fmtPrice(item.price)}</div>
+        <div class="cart-item-qty">
+          <button class="qty-btn" onclick="changeQty(${i},-1)">−</button>
+          <span class="qty-num">${item.qty}</span>
+          <button class="qty-btn" onclick="changeQty(${i},1)">+</button>
+          <button class="cart-item-remove" onclick="removeFromCart(${i})">Eliminar</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function changeQty(i,delta){
+  cart[i].qty += delta;
+  if(cart[i].qty<=0) cart.splice(i,1);
+  renderCart();
+}
+function removeFromCart(i){
+  cart.splice(i,1);
+  renderCart();
+}
+
+function toggleCart(){
+  const overlay = document.getElementById('cart-overlay');
+  const drawer = document.getElementById('cart-drawer');
+  const isOpen = overlay.classList.contains('open');
+  overlay.classList.toggle('open');
+  drawer.classList.toggle('open');
+  document.body.style.overflow = isOpen?'':'hidden';
+}
+
+function checkout(){
+  if(!cart.length){ showToast('Tu carrito está vacío'); return; }
+  const items = cart.map(i=>`• ${i.name} (x${i.qty}) - ${fmtPrice(i.price*i.qty)}`).join('\n');
+  const total = fmtPrice(cart.reduce((s,i)=>s+i.price*i.qty,0));
+  const msg = encodeURIComponent(`¡Hola NOGU! 👋\n\nQuiero hacer un pedido:\n\n${items}\n\n*Total: ${total}*\n\n¿Cómo procedemos?`);
+  window.open(`https://wa.me/573000000000?text=${msg}`,'_blank');
+}
+
+// ══════════════════════════════════════
+//  WISHLIST
+// ══════════════════════════════════════
+const wishlist = new Set();
+function toggleWish(e,id){
+  e.stopPropagation();
+  const btn = document.getElementById(`wish-${id}`);
+  if(wishlist.has(id)){ wishlist.delete(id); btn.classList.remove('active'); btn.textContent='♡'; }
+  else { wishlist.add(id); btn.classList.add('active'); btn.textContent='♥'; showToast('Agregado a favoritos'); }
+}
+
+// ══════════════════════════════════════
+//  COUNTDOWN
+// ══════════════════════════════════════
+function updateCountdown(){
+  const drop = new Date();
+  drop.setDate(drop.getDate() + 14);
+  drop.setHours(12,0,0,0);
+  const diff = drop - new Date();
+  if(diff<=0)return;
+  const d=Math.floor(diff/86400000);
+  const h=Math.floor((diff%86400000)/3600000);
+  const m=Math.floor((diff%3600000)/60000);
+  const s=Math.floor((diff%60000)/1000);
+  const pad=n=>String(n).padStart(2,'0');
+  document.getElementById('cd-days').textContent=pad(d);
+  document.getElementById('cd-hours').textContent=pad(h);
+  document.getElementById('cd-mins').textContent=pad(m);
+  document.getElementById('cd-secs').textContent=pad(s);
+}
+setInterval(updateCountdown,1000);
+updateCountdown();
+
+// ══════════════════════════════════════
+//  NAV
+// ══════════════════════════════════════
+function toggleMenu(){
+  document.getElementById('mobile-menu').classList.toggle('open');
+}
+function toggleSearch(){
+  showToast('Búsqueda próximamente');
+}
+
+window.addEventListener('scroll',()=>{
+  const nav = document.getElementById('navbar');
+  nav.style.background = window.scrollY>50 ? 'rgba(8,8,8,0.97)' : 'rgba(8,8,8,0.85)';
+});
+
+// ══════════════════════════════════════
+//  NEWSLETTER
+// ══════════════════════════════════════
+function handleNewsletter(e){
+  e.preventDefault();
+  showToast('¡Bienvenido a la familia NOGU! 🖤');
+  e.target.reset();
+}
+
+// ══════════════════════════════════════
+//  TOAST
+// ══════════════════════════════════════
+let toastTimer;
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>t.classList.remove('show'),2800);
+}
+
+// ══════════════════════════════════════
+//  SCROLL ANIMATIONS
+// ══════════════════════════════════════
+const observer = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('visible'); });
+},{threshold:.1});
+document.querySelectorAll('.fade-in').forEach(el=>observer.observe(el));
+
+// ══════════════════════════════════════
+//  INIT
+// ══════════════════════════════════════
+renderProducts();
+renderIG();
+renderCart();
+</script>
+</body>
+</html>
